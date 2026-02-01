@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day & Night Magic ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --day-bg: linear-gradient(120deg,#fbc2eb,#a6c1ee);
+  --night-bg: linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+  --text-day:#333;
+  --text-night:#f5f5f5;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  min-height:100vh;
+  font-family:'Poppins',sans-serif;
+  background:var(--day-bg);
+  transition:1s;
+  overflow:hidden;
+}
+
+body.night{background:var(--night-bg);}
+
+/* ☁️ CLOUDS */
+.cloud{
+  position:absolute;
+  top:15%;
+  width:120px;
+  height:60px;
+  background:white;
+  border-radius:50px;
+  opacity:0.6;
+  animation:moveCloud 60s linear infinite;
+}
+
+.cloud::before,
+.cloud::after{
+  content:"";
+  position:absolute;
+  background:white;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  top:-30px;
+}
+
+.cloud::before{left:15px;}
+.cloud::after{right:15px;}
+
+@keyframes moveCloud{
+  from{left:-150px;}
+  to{left:110%;}
+}
+
+body.night .cloud{display:none;}
+
+/* 🌌 STARS */
+.stars{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(1.5px 1.5px at 70% 40%, white, transparent),
+    radial-gradient(1px 1px at 40% 80%, white, transparent);
+}
+
+body.night .stars{display:block;}
+
+/* 🌠 SHOOTING STAR */
+.shooting-star{
+  position:absolute;
+  width:100px;
+  height:2px;
+  background:linear-gradient(90deg,white,transparent);
+  top:20%;
+  left:-120px;
+  animation:shoot 3s infinite;
+  display:none;
+}
+
+body.night .shooting-star{display:block;}
+
+@keyframes shoot{
+  0%{transform:translateX(0);opacity:1;}
+  100%{transform:translateX(140vw);opacity:0;}
+}
+
+/* CONTENT */
+.container{
+  position:relative;
+  z-index:2;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:52px;
+  color:var(--text-day);
+  transition:1s;
+}
+
+body.night h1{color:var(--text-night);}
+
+.subtitle{
+  font-family:'Pacifico',cursive;
+  font-size:22px;
+  margin:15px 0 30px;
+  color:var(--text-day);
+}
+
+body.night .subtitle{color:#ddd;}
+
+/* TOGGLE */
+.toggle{
+  width:90px;
+  height:45px;
+  background:#fff;
+  border-radius:50px;
+  padding:5px;
+  cursor:pointer;
+}
+
+.circle{
+  width:35px;
+  height:35px;
+  background:gold;
+  border-radius:50%;
+  transition:0.6s;
+}
+
+body.night .toggle{background:#333;}
+body.night .circle{
+  transform:translateX(45px);
+  background:#ddd;
+}
+
+/* TEXT BOX */
+.box{
+  margin-top:40px;
+  max-width:600px;
+  padding:30px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.8);
+}
+
+body.night .box{background:rgba(0,0,0,0.4);}
+
+.box p{
+  font-size:18px;
+  line-height:1.8;
+  color:var(--text-day);
+}
+
+body.night .box p{color:var(--text-night);}
+
+footer{
+  position:absolute;
+  bottom:20px;
+  font-size:14px;
+  opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Day Clouds -->
+<div class="cloud" style="top:20%;animation-duration:50s;"></div>
+<div class="cloud" style="top:35%;animation-duration:70s;"></div>
+
+<!-- Night Effects -->
+<div class="stars"></div>
+<div class="shooting-star"></div>
+
+<div class="container">
+  <h1 id="title">Good Morning ☀️</h1>
+  <div class="subtitle" id="sub">Soft • Bright • Calm</div>
+
+  <div class="toggle" onclick="toggleMode()">
+    <div class="circle"></div>
+  </div>
+
+  <div class="box">
+    <p id="text">
+      Day time is for learning, smiling, and creating.
+    </p>
+  </div>
+</div>
+
+<footer>Made with ✨ by Ruhi</footer>
+
+<script>
+let night = localStorage.getItem("mode")==="night";
+
+function applyMode(){
+  document.body.classList.toggle("night",night);
+  document.getElementById("title").innerText = night ? "Good Night 🌙" : "Good Morning ☀️";
+  document.getElementById("sub").innerText = night ? "Dreamy • Quiet • Magical" : "Soft • Bright • Calm";
+  document.getElementById("text").innerText = night
+    ? "Night is for dreams, calm thoughts, and rest."
+    : "Day time is for learning, smiling, and creating.";
+}
+
+function toggleMode(){
+  night=!night;
+  localStorage.setItem("mode", night ? "night" : "day");
+  applyMode();
+}
+
+applyMode();
+</script>
+
+</body>
+</html>
